@@ -1,11 +1,9 @@
-# SCP - Containment Breach TSS
-
-The template of modding vanilia game on Blitz3D TSS.
+# SCP - Containment Breach Definitive Edition
 
 ## How to build
 
-1. Install [Blitz3D TSS(ZiYueCommentary)](https://github.com/ZiYueCommentary/Blitz3D).
+1. Install [Blitz3D SMBF(Atracotoxin)](https://github.com/atracotoxin/Blitz3D-SMBF).
 
-1. Put all `.decls` files into `userlib` folder of Blitz3D TSS.
+1. Put all `.decls` files into `userlib` folder of Blitz3D SMBF.
 
 1. Open `Main.bb` with Blitz3D TSS and build it.
