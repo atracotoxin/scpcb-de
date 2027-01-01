@@ -6,4 +6,4 @@
 
 1. Put all `.decls` files into `userlib` folder of Blitz3D SMBF.
 
-1. Open `Main.bb` with Blitz3D TSS and build it.
+1. Open `Main.bb` with Blitz3D SMBF and build it.
