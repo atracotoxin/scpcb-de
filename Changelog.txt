@@ -9,6 +9,7 @@ v1.0
 - Added FOV option.
 - Fixed world time.
 - Fixed some crashes.
+- Now, the achievement for completing the game on Keter difficulty is white, just like all the others.
 
 ----------------------------------------------------------------------------------
 
