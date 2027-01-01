@@ -1,4 +1,4 @@
-;SCP - Containment Breach
+;SCP - Containment Breach Definitive Edition
 
 ;    The game is based on the works of the SCP Foundation community (http://www.scp-wiki.net/).
 
@@ -193,7 +193,7 @@ Global GameSaved%
 
 Global CanSave% = True
 
-AppTitle "SCP - Containment Breach TSS v"+VersionNumber
+AppTitle "SCP - Containment Breach Definitive Edition v"+VersionNumber
 
 PlayStartupVideos()
 
@@ -11750,7 +11750,7 @@ End Function
 
 Function CatchErrors(location$)
 	InitErrorMsgs(10, True) ; 声明报错内有宏存在
-	SetErrorMsg(0, "An error occured in SCP - Containment Breach!")
+	SetErrorMsg(0, "An error occured in SCP - Containment Breach Definitive Edition!")
 	SetErrorMsg(1, "Version: "+VersionNumber)
 	SetErrorMsg(2, "Save compatible version: "+CompatibleNumber)
 	SetErrorMsg(3, "Date and time: "+CurrentDate()+" at "+CurrentTime())
