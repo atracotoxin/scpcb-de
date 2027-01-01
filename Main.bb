@@ -1,4 +1,4 @@
-;SCP - Containment Breach
+;SCP - Containment Breach Definitive Edition
 
 ;    The game is based on the works of the SCP Foundation community (http://www.scp-wiki.net/).
 
@@ -182,6 +182,8 @@ Global CurrFrameLimit# = (Framelimit%-19)/100.0
 Global ScreenGamma# = GetINIFloat(OptionFile, "options", "screengamma")
 ;If Fullscreen Then UpdateScreenGamma()
 
+Global FOV% = GetINIInt(OptionFile, "options", "fov")
+
 Const HIT_MAP% = 1, HIT_PLAYER% = 2, HIT_ITEM% = 3, HIT_APACHE% = 4, HIT_178% = 5, HIT_DEAD% = 6
 SeedRnd MilliSecs()
 
@@ -191,7 +193,7 @@ Global GameSaved%
 
 Global CanSave% = True
 
-AppTitle "SCP - Containment Breach TSS v"+VersionNumber
+AppTitle "SCP - Containment Breach Definitive Edition v"+VersionNumber
 
 PlayStartupVideos()
 
@@ -577,6 +579,7 @@ Function UpdateConsole()
 							CreateConsoleMsg("- asd")
 							CreateConsoleMsg("- status")
 							CreateConsoleMsg("- camerapick")
+							CreateConsoleMsg("- fov")
 							CreateConsoleMsg("- ending")
 							CreateConsoleMsg("- noclipspeed")
 							CreateConsoleMsg("- noclip")
@@ -710,6 +713,12 @@ Function UpdateConsole()
 							CreateConsoleMsg("Prints the texture name and coordinates of")
 							CreateConsoleMsg("the model the camera is pointing at.")
 							CreateConsoleMsg("******************************")
+						Case "fov"
+							CreateConsoleMsg("HELP - fov")
+							CreateConsoleMsg("******************************")
+							CreateConsoleMsg("Field of view (FOV) is the amount of game view")
+							CreateConsoleMsg("that is on display during a game.")
+							CreateConsoleMsg("******************************")
 						Case "status"
 							CreateConsoleMsg("HELP - status")
 							CreateConsoleMsg("******************************")
@@ -796,6 +805,12 @@ Function UpdateConsole()
 						CreateConsoleMsg("Coordinates: "+EntityX(c)+", "+EntityY(c)+", "+EntityZ(c))
 						CreateConsoleMsg("******************************")
 					EndIf
+					;[End Block]
+				Case "fov"
+					;[Block]
+					StrTemp$ = Lower(Right(ConsoleInput, Len(ConsoleInput) - Instr(ConsoleInput, " ")))
+					
+					FOV = Int(StrTemp)
 					;[End Block]
 				Case "hidedistance"
 					;[Block]
@@ -1516,6 +1531,7 @@ CreateConsoleMsg("  - disable173/enable173")
 CreateConsoleMsg("  - disable106/enable106")
 CreateConsoleMsg("  - 173state/106state/096state")
 CreateConsoleMsg("  - spawn [npc type]")
+CreateConsoleMsg("  - fov [x] (default = 74)")
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -1525,7 +1541,6 @@ Global BlurVolume#, BlurTimer#
 
 Global LightBlink#, LightFlash#
 
-Global BumpEnabled% = GetINIInt("options.ini", "options", "bump mapping enabled")
 Global HUDenabled% = GetINIInt("options.ini", "options", "HUD enabled")
 
 Global Camera%, CameraShake#, CurrCameraZoom#
@@ -4379,7 +4394,7 @@ Function MouseLook()
 	CameraShake = Max(CameraShake - (FPSfactor / 10), 0)
 
 	;CameraZoomTemp = CurveValue(CurrCameraZoom,CameraZoomTemp, 5.0)
-	CameraZoom(Camera, Min(1.0+(CurrCameraZoom/400.0),1.1))
+	CameraZoom(Camera, Min(1.0+(CurrCameraZoom/400.0),1.1) / Tan((ATan(Tan(FOV/2.0)*RealGraphicWidth/RealGraphicHeight))))
 	CurrCameraZoom = Max(CurrCameraZoom - FPSfactor, 0)
 
 	If KillTimer >= 0 And FallTimer >=0 Then
@@ -7280,15 +7295,6 @@ Function DrawMenu()
 					;[Block]
 					y=y+50*MenuScale
 
-					Color 100,100,100
-					AAText(x, y, "Enable bump mapping:")
-					BumpEnabled = DrawTick(x + 270 * MenuScale, y + MenuScale, BumpEnabled, True)
-					If MouseOn(x + 270 * MenuScale, y + MenuScale, 20*MenuScale,20*MenuScale) And OnSliderID=0
-						DrawOptionsTooltip(tx,ty,tw,th,"bump")
-					EndIf
-
-					y=y+30*MenuScale
-
 					Color 255,255,255
 					AAText(x, y, "VSync:")
 					Vsync% = DrawTick(x + 270 * MenuScale, y + MenuScale, Vsync%)
@@ -7314,7 +7320,7 @@ Function DrawMenu()
 						DrawOptionsTooltip(tx,ty,tw,th,"roomlights")
 					EndIf
 
-					y=y+30*MenuScale
+					y=y+40*MenuScale
 
 					ScreenGamma = (SlideBar(x + 270*MenuScale, y+6*MenuScale, 100*MenuScale, ScreenGamma*50.0)/50.0)
 					Color 255,255,255
@@ -7325,7 +7331,7 @@ Function DrawMenu()
 
 					;y = y + 50*MenuScale
 
-					y=y+50*MenuScale
+					y=y+40*MenuScale
 
 					Color 255,255,255
 					AAText(x, y, "Particle amount:")
@@ -7334,7 +7340,7 @@ Function DrawMenu()
 						DrawOptionsTooltip(tx,ty,tw,th,"particleamount",ParticleAmount)
 					EndIf
 
-					y=y+50*MenuScale
+					y=y+40*MenuScale
 
 					Color 255,255,255
 					AAText(x, y, "Texture LOD Bias:")
@@ -7356,13 +7362,27 @@ Function DrawMenu()
 						DrawOptionsTooltip(tx,ty,tw,th+100*MenuScale,"texquality")
 					EndIf
 
-					y=y+50*MenuScale
+					y=y+40*MenuScale
 					Color 100,100,100
 					AAText(x, y, "Save textures in the VRAM:")
 					EnableVRam = DrawTick(x + 270 * MenuScale, y + MenuScale, EnableVRam, True)
 					If MouseOn(x + 270 * MenuScale, y + MenuScale, 20*MenuScale,20*MenuScale) And OnSliderID=0
 						DrawOptionsTooltip(tx,ty,tw,th,"vram")
 					EndIf
+
+					y=y+40*MenuScale
+
+					Local SlideBarFOV# = FOV-40
+					SlideBarFOV = SlideBar(x + 270*MenuScale, y+6*MenuScale,100*MenuScale, SlideBarFOV*2.0)/2.0
+					FOV = Int(SlideBarFOV+40)
+					Color 255,255,255
+					Text(x, y, "Field of view:")
+					Color 255,255,0
+					Text(x + 5 * MenuScale, y + 25 * MenuScale, FOV+" FOV")
+					If MouseOn(x+270*MenuScale,y+6*MenuScale,100*MenuScale+14,20)
+						DrawOptionsTooltip(tx,ty,tw,th,"fov")
+					EndIf
+					CameraZoom(Camera, Min(1.0+(CurrCameraZoom/400.0),1.1) / Tan((ATan(Tan(FOV/2.0)*RealGraphicWidth/RealGraphicHeight))))
 
 					;[End Block]
 				Case 2 ;Audio
@@ -8027,30 +8047,6 @@ Function LoadEntities()
 	GuardObj = LoadAnimMesh_Strict("GFX\npcs\guard.b3d") ;optimized Guards
 	;GuardTex = LoadTexture_Strict("GFX\npcs\body.jpg") ;optimized the guards even more
 
-	;If BumpEnabled Then
-	;	bump1 = LoadTexture_Strict("GFX\npcs\mtf_newnormal01.png")
-	;	;TextureBlend bump1, FE_BUMP ;USE DOT3
-	;
-	;	For i = 2 To CountSurfaces(MTFObj)
-	;		sf = GetSurface(MTFObj,i)
-	;		b = GetSurfaceBrush( sf )
-	;		t1 = GetBrushTexture(b,0)
-	;
-	;		Select Lower(StripPath(TextureName(t1)))
-	;			Case "MTF_newdiffuse02.png"
-	;
-	;				BrushTexture b, bump1, 0, 0
-	;				BrushTexture b, t1, 0, 1
-	;				PaintSurface sf,b
-	;		End Select
-	;		FreeBrush b
-	;		FreeTexture t1
-	;	Next
-	;	FreeTexture bump1
-	;EndIf
-
-
-
 	ClassDObj = LoadAnimMesh_Strict("GFX\npcs\classd.b3d") ;optimized Class-D's and scientists/researchers
 	ApacheObj = LoadAnimMesh_Strict("GFX\apache.b3d") ;optimized Apaches (helicopters)
 	ApacheRotorObj = LoadAnimMesh_Strict("GFX\apacherotor.b3d") ;optimized the Apaches even more
@@ -8136,24 +8132,6 @@ Function LoadEntities()
 	HideEntity LeverBaseOBJ
 	LeverOBJ = LoadMesh_Strict("GFX\map\leverhandle.x")
 	HideEntity LeverOBJ
-
-	;For i = 0 To 1
-	;	HideEntity BigDoorOBJ(i)
-	;	;If BumpEnabled And 0 Then
-	;	If BumpEnabled
-	;
-	;		Local bumptex = LoadTexture_Strict("GFX\map\containmentdoorsbump.jpg")
-	;		;TextureBlend bumptex, FE_BUMP
-	;		Local tex = LoadTexture_Strict("GFX\map\containment_doors.jpg")
-	;		EntityTexture BigDoorOBJ(i), bumptex, 0, 0
-	;		EntityTexture BigDoorOBJ(i), tex, 0, 1
-	;
-	;		;FreeEntity tex
-	;		;FreeEntity bumptex
-	;		FreeTexture tex
-	;		FreeTexture bumptex
-	;	EndIf
-	;Next
 
 	DrawLoading(15)
 
@@ -11220,7 +11198,6 @@ Function SaveOptionsINI()
 
 	PutINIValue(OptionFile, "options", "mouse sensitivity", MouseSens)
 	PutINIValue(OptionFile, "options", "invert mouse y", InvertMouse)
-	PutINIValue(OptionFile, "options", "bump mapping enabled", BumpEnabled)
 	PutINIValue(OptionFile, "options", "HUD enabled", HUDenabled)
 	PutINIValue(OptionFile, "options", "screengamma", ScreenGamma)
 	PutINIValue(OptionFile, "options", "antialias", Opt_AntiAlias)
@@ -11236,6 +11213,7 @@ Function SaveOptionsINI()
 	PutINIValue(OptionFile, "options", "particle amount", ParticleAmount)
 	PutINIValue(OptionFile, "options", "enable vram", EnableVRam)
 	PutINIValue(OptionFile, "options", "mouse smoothing", MouseSmooth)
+	PutINIValue(OptionFile, "options", "fov", FOV)
 
 	PutINIValue(OptionFile, "audio", "music volume", MusicVolume)
 	PutINIValue(OptionFile, "audio", "sound volume", PrevSFXVolume)
@@ -11772,7 +11750,7 @@ End Function
 
 Function CatchErrors(location$)
 	InitErrorMsgs(10, True) ; 声明报错内有宏存在
-	SetErrorMsg(0, "An error occured in SCP - Containment Breach!")
+	SetErrorMsg(0, "An error occured in SCP - Containment Breach Definitive Edition!")
 	SetErrorMsg(1, "Version: "+VersionNumber)
 	SetErrorMsg(2, "Save compatible version: "+CompatibleNumber)
 	SetErrorMsg(3, "Date and time: "+CurrentDate()+" at "+CurrentTime())
