@@ -61,7 +61,10 @@ Next
 Delete Each Template
 Delete Each Emitter
 Delete Each Particle
-If ParticlePiv Then FreeEntity ParticlePiv
+If ParticlePiv <> 0 Then
+	FreeEntity ParticlePiv
+	ParticlePiv = 0
+EndIf
 End Function
 
 Function CreateTemplate()
