@@ -4234,10 +4234,14 @@ Function MovePlayer()
 				temp=True
 				angle = ForceAngle
 			Else If Playable Then
-				If KeyDown(KEY_LEFT) Then angle = 90 
-				 temp = True
-				If KeyDown(KEY_RIGHT) Then angle = -90 
-				 temp = True
+				If KeyDown(KEY_LEFT) Then
+					angle = 90
+					temp = True
+				EndIf
+				If KeyDown(KEY_RIGHT) Then
+					angle = -90
+					temp = True
+				EndIf
 			EndIf
 		Else
 			temp=True
