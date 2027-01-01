@@ -1,12 +1,12 @@
 
 
-***********************************************************************************
+******************************************************************************************************
 
-**************************    SCP - CONTAINMENT BREACH   **************************
+**************************    SCP - CONTAINMENT BREACH DEFINITIVE EDITION   **************************
 
-***********************************************************************************
+******************************************************************************************************
 
-				 www.scpcbgame.com
+				 Original SCP - Containment Breach: www.scpcbgame.com
 							
 
 
@@ -19,17 +19,14 @@ This game is licensed under Creative Commons Attribution-ShareAlike 3.0 License.
 http://creativecommons.org/licenses/by-sa/3.0/
 
 
-The source code of the game is available on GitHub: https://github.com/Regalis11/scpcb
+The source code of the game is available on GitHub: https://github.com/atracotoxin/scpcb-de
 
 
 
 **** HOW TO RUN IT **************************************
 
-	Run SCP - Containment Breach.exe in the game folder. 
+	Run SCP - CB Definitive Edition.exe in the game folder. 
 	Select which resolution you want to use and click the LAUNCH-button.
-
-	SCP-CB uses an engine called Blitz3D, and since it's a fairly outdated one,
-	you might run into problems when trying to run it on newer systems.
 
 	If you're getting an error such as "Memory Access Violation" or
 	"Unable to set graphics mode" when launching the game, try the following:
