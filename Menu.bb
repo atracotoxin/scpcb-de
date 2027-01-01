@@ -137,7 +137,7 @@ Function UpdateMainMenu()
 			y = (286 + 100 * i) * MenuScale
 			
 			width = 400 * MenuScale
-			height = 70 * MenuScale
+			height = 80 * MenuScale
 			
 			temp = (MouseHit1 And MouseOn(x, y, width, height))
 			
@@ -220,7 +220,7 @@ Function UpdateMainMenu()
 		y = 286 * MenuScale
 		
 		width = 400 * MenuScale
-		height = 70 * MenuScale
+		height = 80 * MenuScale
 		
 		DrawFrame(x, y, width, height)
 		
@@ -257,7 +257,7 @@ Function UpdateMainMenu()
 				y = 286 * MenuScale
 				
 				width = 400 * MenuScale
-				height = 70 * MenuScale
+				height = 80 * MenuScale
 				
 				Color(255, 255, 255)
 				AASetFont Font2
@@ -414,7 +414,7 @@ Function UpdateMainMenu()
 				y = 286 * MenuScale
 				
 				width = 400 * MenuScale
-				height = 70 * MenuScale
+				height = 80 * MenuScale
 				
 				Color(255, 255, 255)
 				AASetFont Font2
@@ -547,7 +547,7 @@ Function UpdateMainMenu()
 				y = 286 * MenuScale
 				
 				width = 400 * MenuScale
-				height = 70 * MenuScale
+				height = 80 * MenuScale
 				
 				Color(255, 255, 255)
 				AASetFont Font2
@@ -1022,7 +1022,7 @@ Function UpdateMainMenu()
 				y = 286 * MenuScale
 				
 				width = 400 * MenuScale
-				height = 70 * MenuScale
+				height = 80 * MenuScale
 				
 				Color(255, 255, 255)
 				AASetFont Font2
