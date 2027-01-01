@@ -123,9 +123,6 @@
 		The SCP-CB logo and SCP logo are based on the logo created
 by "far2"
 
-		SCP-002 is based on "SCP-002 - The "Living" Room"
-Author unknown
-
 		SCP-008 is based on "SCP-008 - Zombie Plague"
 by "Lee Byron"
 
