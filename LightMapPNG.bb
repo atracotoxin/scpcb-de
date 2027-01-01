@@ -404,31 +404,6 @@ Function LoadRMesh(file$)
 		;	EndIf
 		;Else
 			
-			;If BumpEnabled And temp1s<>"" Then
-			;	bumptex = GetBumpFromCache(temp1s)	
-			;Else
-			;	bumptex = 0
-			;EndIf
-			
-			;If bumptex<>0 And 0 Then 
-			;	BrushTexture brush, tex[1], 0, 0	
-			;	BrushTexture brush, bumptex, 0, 1
-			;	If tex[0]<>0 Then 
-			;		BrushTexture brush, tex[0], 0, 2	
-			;	Else
-			;		BrushTexture brush,blankTexture,0,2
-			;	EndIf
-			;	
-			;Else
-			;For j=0 To 1
-			;	If tex[j]<>0 Then
-			;		BrushTexture brush,tex[j],0,j
-			;	Else
-			;		BrushTexture brush,blankTexture,0,j
-			;	EndIf
-			;Next
-			;EndIf
-			
 		;EndIf
 		
 		;surf=CreateSurface(childMesh)
@@ -486,35 +461,6 @@ Function LoadRMesh(file$)
 		;EntityPickMode childMesh,2
 		
 	Next
-	
-	;If BumpEnabled Then ; And 0
-	;	For i = 1 To CountSurfaces(Opaque)
-	;		surf = GetSurface(Opaque,i)
-	;		brush = GetSurfaceBrush(surf)
-	;		tex[0] = GetBrushTexture(brush,1)
-	;		temp1s$ =  StripPath(TextureName(tex[0]))
-	;		;DebugLog temp1s$
-	;		If temp1s$<>"" Then 
-	;			mat.Materials=GetCache(temp1s)
-	;			If mat<>Null Then
-	;				If mat\Bump<>0 Then
-	;					tex[1] = GetBrushTexture(brush,0)
-	;					
-	;					BrushTexture brush, tex[1], 0, 2	
-	;					BrushTexture brush, mat\Bump, 0, 1
-	;					BrushTexture brush, tex[0], 0, 0					
-	;					
-	;					PaintSurface surf,brush
-	;					
-	;					If tex[1]<>0 Then FreeTexture tex[1] : tex[1]=0 ;DebugLog "lkmlkm" : 
-	;				EndIf
-	;			EndIf
-	;			
-	;			If tex[0]<>0 Then FreeTexture tex[0] : tex[0]=0 ;DebugLog "sdfsf" : 
-	;		EndIf
-	;		If brush<>0 Then FreeBrush brush : brush=0
-	;	Next
-	;EndIf
 	
 	;Local hiddenMesh%
 	;hiddenMesh=CreateMesh()

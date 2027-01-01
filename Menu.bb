@@ -594,20 +594,10 @@ Function UpdateMainMenu()
 				If MainMenuTab = 3 ;Graphics
 					;[Block]
 					;height = 380 * MenuScale
-					height = 330 * MenuScale
+					height = 360 * MenuScale
 					DrawFrame(x, y, width, height)
 					
 					y=y+20*MenuScale
-					
-					Color 255,255,255				
-					AAText(x + 20 * MenuScale, y, "Enable bump mapping:")	
-					BumpEnabled = DrawTick(x + 310 * MenuScale, y + MenuScale, BumpEnabled)
-					If MouseOn(x + 310 * MenuScale, y + MenuScale, 20*MenuScale,20*MenuScale) And OnSliderID=0
-						;DrawTooltip("Not available in this version")
-						DrawOptionsTooltip(tx,ty,tw,th,"bump")
-					EndIf
-					
-					y=y+30*MenuScale
 					
 					Color 255,255,255
 					AAText(x + 20 * MenuScale, y, "VSync:")
@@ -635,7 +625,7 @@ Function UpdateMainMenu()
 						DrawOptionsTooltip(tx,ty,tw,th,"roomlights")
 					EndIf
 					
-					y=y+30*MenuScale
+					y=y+40*MenuScale
 					
 					;Local prevGamma# = ScreenGamma
 					ScreenGamma = (SlideBar(x + 310*MenuScale, y+6*MenuScale, 150*MenuScale, ScreenGamma*50.0)/50.0)
@@ -645,7 +635,7 @@ Function UpdateMainMenu()
 						DrawOptionsTooltip(tx,ty,tw,th,"gamma",ScreenGamma)
 					EndIf
 					
-					y=y+50*MenuScale
+					y=y+45*MenuScale
 					
 					Color 255,255,255
 					AAText(x + 20 * MenuScale, y, "Particle amount:")
@@ -654,7 +644,7 @@ Function UpdateMainMenu()
 						DrawOptionsTooltip(tx,ty,tw,th,"particleamount",ParticleAmount)
 					EndIf
 					
-					y=y+50*MenuScale
+					y=y+45*MenuScale
 					
 					Color 255,255,255
 					AAText(x + 20 * MenuScale, y, "Texture LOD Bias:")
@@ -676,13 +666,26 @@ Function UpdateMainMenu()
 						DrawOptionsTooltip(tx,ty,tw,th+100*MenuScale,"texquality")
 					EndIf
 					
-					y=y+50*MenuScale
+					y=y+45*MenuScale
 					
 					Color 255,255,255
 					AAText(x + 20 * MenuScale, y, "Save textures in the VRAM:")
 					EnableVRam = DrawTick(x + 310 * MenuScale, y + MenuScale, EnableVRam)
 					If MouseOn(x+310*MenuScale,y+MenuScale,20*MenuScale,20*MenuScale) And OnSliderID=0
 						DrawOptionsTooltip(tx,ty,tw,th,"vram")
+					EndIf
+
+					y=y+45*MenuScale
+					
+					Local SlideBarFOV# = FOV-40
+					SlideBarFOV = (SlideBar(x + 310*MenuScale, y+6*MenuScale,150*MenuScale, SlideBarFOV*2.0)/2.0)
+					FOV = Int(SlideBarFOV+40)
+					Color 255,255,255
+					Text(x + 20 * MenuScale, y, "Field of view:")
+					Color 255,255,0
+					Text(x + 25 * MenuScale, y + 25 * MenuScale, FOV+" FOV")
+					If MouseOn(x+310*MenuScale,y+6*MenuScale,150*MenuScale+14,20)
+						DrawOptionsTooltip(tx,ty,tw,th,"fov")
 					EndIf
 					
 					;[End Block]
@@ -2006,10 +2009,6 @@ Function DrawOptionsTooltip(x%,y%,width%,height%,option$,value#=0,ingame%=False)
 	Select Lower(option$)
 		;Graphic options
 			;[Block]
-		Case "bump"
-			txt = Chr(34)+"Bump mapping"+Chr(34)+" is used to simulate bumps and dents by distorting the lightmaps."
-			txt2 = "This option cannot be changed in-game."
-			R = 255
 		Case "vsync"
 			txt = Chr(34)+"Vertical sync"+Chr(34)+" waits for the display to finish its current refresh cycle before calculating the next frame, preventing issues such as "
 			txt = txt + "screen tearing. This ties the game's frame rate to your display's refresh rate and may cause some input lag."
@@ -2046,6 +2045,13 @@ Function DrawOptionsTooltip(x%,y%,width%,height%,option$,value#=0,ingame%=False)
 			txt = "Textures that are stored in the Video-RAM will load faster, but this also has negative effects on the texture quality as well."
 			txt2 = "This option cannot be changed in-game."
 			R = 255
+			;[End Block]
+		Case "fov"
+			txt = Chr(34)+"Field of view"+Chr(34)+" (FOV) is the amount of game view that is on display during a game."
+			R = 255
+			G = 255
+			B = 255
+			txt2 = "Current value: "+FOV+" (default is 74)"
 			;[End Block]
 		;Sound options
 			;[Block]

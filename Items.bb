@@ -24,7 +24,6 @@ Type ItemTemplates
 	Field isAnim%
 	
 	Field scale#
-	;Field bumptex%
 	Field tex%, texpath$
 End Type 
 
