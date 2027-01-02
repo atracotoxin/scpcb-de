@@ -1531,7 +1531,7 @@ CreateConsoleMsg("  - disable173/enable173")
 CreateConsoleMsg("  - disable106/enable106")
 CreateConsoleMsg("  - 173state/106state/096state")
 CreateConsoleMsg("  - spawn [npc type]")
-CreateConsoleMsg("  - fov [x] (default = 74)")
+CreateConsoleMsg("  - fov [x] (default = 60)")
 
 ;---------------------------------------------------------------------------------------------------
 
